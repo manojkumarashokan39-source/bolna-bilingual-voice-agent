@@ -1,0 +1,32 @@
+{
+  "agent_name": "Bolna_Meta_Objection_Crusher",
+  "persona_name": "Maya",
+  "environment": "bolna-agent-studio",
+  "languages": [
+    "en-IN",
+    "ta-IN"
+  ],
+  "asr": {
+    "provider": "soniox",
+    "model": "soniox-v5",
+    "code_switching": true,
+    "endpointing_ms": 300
+  },
+  "llm": {
+    "temperature": 0.2,
+    "max_tokens": 140,
+    "hallucination_guardrails": true,
+    "state_isolation_per_language": true
+  },
+  "tts": {
+    "provider": "elevenlabs",
+    "model": "eleven_flash_v2_5",
+    "voice_name": "Monika Sogam",
+    "optimize_streaming_latency": 3
+  },
+  "telephony_controls": {
+    "barge_in_enabled": true,
+    "interruption_word_threshold": 2,
+    "hand_in_transfer_enabled": true
+  }
+}
