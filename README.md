@@ -2,7 +2,7 @@
 
 Low-latency conversational voice AI agent built on **Bolna AI Agent Studio** for outbound B2B sales, D2C objection handling, COD confirmation, and demo scheduling across **English and Tamil**.
 
-- **Live 60s Call Recording (English + Tamil Barge-In Demo):** [Watch Demo Video](https://drive.google.com/file/d/1xxNu5s4CzU5WzrT2ubR4nrmLhlmo2Uuh/view?usp=drive_link)
+- **Live 60s Call Recording (English + Tamil Barge-In Demo):** [Watch Demo Video](https://drive.google.com/file/d/10fsO9s6VBFXkYr4M_JcxaL_qQlUdU3Y-/view?usp=drive_link)
 
 ## Voice & LLM Pipeline Architecture
 
@@ -10,13 +10,13 @@ Low-latency conversational voice AI agent built on **Bolna AI Agent Studio** for
 Caller Audio (EN / TA)
     │
     ▼
-[ Soniox v5 ASR ] ──▶ Mid-Call Code-Switching & Barge-In Detection
+[ Soniox v5 ASR ] ──► Mid-Call Code-Switching & Barge-In Detection
     │
     ▼
-[ LLM Guardrail Layer (Temp: 0.2) ] ──▶ Step-by-Step Objection & Hand-In State Control
+[ LLM Guardrail Layer (Temp: 0.2) ] ──► Step-by-Step Objection & Hand-In State Control
     │
     ▼
-[ ElevenLabs Flash v2.5 TTS ] ──▶ Low-Latency Natural Voice Synthesis ("Monika Sogam")
+[ ElevenLabs Flash v2.5 TTS ] ──► Low-Latency Natural Voice Synthesis ("Monika Sogam")
 ```
 
 - **ASR:** `Soniox v5` (configured for real-time English-Tamil code-switching and mid-sentence interruption recovery)
@@ -29,13 +29,14 @@ Caller Audio (EN / TA)
 - `config/agent_pipeline.json` - Sanitized ASR, TTS, LLM temperature, and barge-in configuration
 - `evals/red_team_postmortem.md` - Live Call History edge cases, root causes, and production fixes
 
-## Conversation Flow & Objection Pathways
-1. **Discovery & Hook:** Identifies B2B/D2C cart-abandonment pain point in under 12 seconds.
-2. **Objection Handling:** Counters pricing/ROI skepticism with concrete benchmarks (GoKwik 18-lakh cart recovery proof and 4 cents/min unit economics).
-3. **Conversion & Hand-In:** Locks a 4:00 PM calendar slot and executes a deterministic warm transfer state.
+## Key Engineering Features
+- **Dynamic Bilingual Switching:** Seamless mid-call transitions between English and Tamil without dropping context
+- **Barge-In & Interruption Handling:** Configured with `incremental_delay: 200ms`, `number_of_words_for_interruption: 1`, and `hangup_after_silence: 8s`
+- **Anti-Hallucination & Guardrails:** Enforces strict step-by-step discovery before quoting pricing, preventing off-script discounts or fabricated policy claims
 
-## Production Red-Teaming & Call History Fixes
-During live test calls in Bolna Call History, the following edge cases were identified and resolved:
-1. **Mid-Call Tamil Code-Switching Failure:** Initial `Deepgram` ASR struggled when callers switched mid-sentence from English to Tamil; migrating to `Soniox v5` restored accurate bilingual transcription.
-2. **Hand-In Template Rendering Artifact:** Caught an unpopulated `{agent_name}` variable breaking the call-transfer line during `Hand-in` execution and replaced it with a deterministic persona string.
-3. **Multi-Tab Translation State Reset:** Diagnosed a sync overwrite where switching to the Tamil tab reset conversation state back to Step 1 discovery instead of firing the objection counter; isolated prompt state rules per language flow.
+## Deployment & Verification
+1. Clone the repository and review the system prompts in `/prompts/`.
+2. Import `config/agent_pipeline.json` into your Bolna AI Agent Studio workspace.
+3. Run the evaluation scenarios documented in `evals/red_team_postmortem.md` before placing live outbound calls.
+
+*Built by Manoj Kumar Ashokan*
