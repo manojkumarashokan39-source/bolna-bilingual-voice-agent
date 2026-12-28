@@ -2,7 +2,7 @@
 
 Low-latency conversational voice AI agent built on **Bolna AI Agent Studio** for outbound B2B sales, D2C objection handling, COD confirmation, and demo scheduling across **English and Tamil**.
 
-- **Live 60s Call Recording (English + Tamil Barge-In Demo):** [Watch Demo Video]((https://drive.google.com/file/d/1xxNu5s4CzU5WzrT2ubR4nrmLhlmo2Uuh/view?usp=drive_link)>)
+- **Live 60s Call Recording (English + Tamil Barge-In Demo):** [[Watch Demo Video]([url](https://drive.google.com/file/d/1xxNu5s4CzU5WzrT2ubR4nrmLhlmo2Uuh/view?usp=drive_link))]
 
 ## Voice & LLM Pipeline Architecture
 
